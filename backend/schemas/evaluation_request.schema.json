@@ -1,0 +1,225 @@
+{
+  "$defs": {
+    "ArtifactItem": {
+      "description": "Normalized design artifact supplied by the upstream artifact analyzer.",
+      "properties": {
+        "artifact_id": {
+          "minLength": 1,
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "screen_label": {
+          "minLength": 1,
+          "title": "Screen Label",
+          "type": "string"
+        },
+        "artifact_type": {
+          "default": "screenshot",
+          "minLength": 1,
+          "title": "Artifact Type",
+          "type": "string"
+        },
+        "image_content": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "In-memory base64 data URI (data:image/...;base64,...) or HTTPS image URL.",
+          "title": "Image Content"
+        },
+        "extracted_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Extracted Text"
+        },
+        "structural_metadata": {
+          "additionalProperties": true,
+          "title": "Structural Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "screen_label"
+      ],
+      "title": "ArtifactItem",
+      "type": "object"
+    },
+    "ArtifactManifest": {
+      "description": "Normalized collection of design artifacts for one submission.",
+      "properties": {
+        "artifacts": {
+          "items": {
+            "$ref": "#/$defs/ArtifactItem"
+          },
+          "title": "Artifacts",
+          "type": "array"
+        }
+      },
+      "title": "ArtifactManifest",
+      "type": "object"
+    },
+    "AssignmentContext": {
+      "description": "Context describing the UX assignment and optional submission metadata.",
+      "properties": {
+        "assignment_id": {
+          "minLength": 1,
+          "title": "Assignment Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "target_users": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Users"
+        },
+        "design_intent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Design Intent"
+        },
+        "submission_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Submission Id"
+        },
+        "rubric_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rubric Version"
+        }
+      },
+      "required": [
+        "assignment_id",
+        "title",
+        "description"
+      ],
+      "title": "AssignmentContext",
+      "type": "object"
+    },
+    "RubricCriterion": {
+      "description": "Single facilitator-defined rubric criterion.",
+      "properties": {
+        "criterion_id": {
+          "minLength": 1,
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "max_marks": {
+          "exclusiveMinimum": 0,
+          "title": "Max Marks",
+          "type": "number"
+        },
+        "scoring_guidance": {
+          "minLength": 1,
+          "title": "Scoring Guidance",
+          "type": "string"
+        },
+        "assignment_context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assignment Context"
+        }
+      },
+      "required": [
+        "criterion_id",
+        "name",
+        "description",
+        "max_marks",
+        "scoring_guidance"
+      ],
+      "title": "RubricCriterion",
+      "type": "object"
+    }
+  },
+  "description": "Top-level input contract for the AI/UX Evaluation Engine.",
+  "properties": {
+    "assignment_context": {
+      "$ref": "#/$defs/AssignmentContext"
+    },
+    "rubric": {
+      "items": {
+        "$ref": "#/$defs/RubricCriterion"
+      },
+      "minItems": 1,
+      "title": "Rubric",
+      "type": "array"
+    },
+    "manifest": {
+      "$ref": "#/$defs/ArtifactManifest"
+    }
+  },
+  "required": [
+    "assignment_context",
+    "rubric",
+    "manifest"
+  ],
+  "title": "EvaluationRequest",
+  "type": "object"
+}

@@ -1,0 +1,222 @@
+{
+  "$defs": {
+    "ConfidenceLevel": {
+      "description": "Model confidence in the criterion assessment.",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "title": "ConfidenceLevel",
+      "type": "string"
+    },
+    "CriterionEvaluation": {
+      "description": "Validated draft evaluation for a single rubric criterion.",
+      "properties": {
+        "criterion_id": {
+          "minLength": 1,
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Proposed numeric score within [0, max_score], or None if not_assessable.",
+          "title": "Score"
+        },
+        "max_score": {
+          "exclusiveMinimum": 0,
+          "title": "Max Score",
+          "type": "number"
+        },
+        "evidence_references": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "title": "Evidence References",
+          "type": "array"
+        },
+        "reasoning": {
+          "minLength": 1,
+          "title": "Reasoning",
+          "type": "string"
+        },
+        "recommendations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Recommendations",
+          "type": "array"
+        },
+        "evidence_status": {
+          "$ref": "#/$defs/EvidenceStatus"
+        },
+        "confidence": {
+          "$ref": "#/$defs/ConfidenceLevel"
+        },
+        "needs_human_review": {
+          "default": false,
+          "title": "Needs Human Review",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "criterion_id",
+        "max_score",
+        "reasoning",
+        "evidence_status",
+        "confidence"
+      ],
+      "title": "CriterionEvaluation",
+      "type": "object"
+    },
+    "EvaluationMetadata": {
+      "description": "Internal reproducibility metadata (never exposes secrets).",
+      "properties": {
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "prompt_version": {
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "is_mock": {
+          "default": false,
+          "title": "Is Mock",
+          "type": "boolean"
+        },
+        "mock_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mock Label"
+        },
+        "stages_completed": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stages Completed",
+          "type": "array"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "prompt_version"
+      ],
+      "title": "EvaluationMetadata",
+      "type": "object"
+    },
+    "EvidenceReference": {
+      "description": "Traceable reference to an observable fact in a supplied artifact.",
+      "properties": {
+        "artifact_id": {
+          "minLength": 1,
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "location": {
+          "minLength": 1,
+          "title": "Location",
+          "type": "string"
+        },
+        "observation": {
+          "minLength": 1,
+          "title": "Observation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "location",
+        "observation"
+      ],
+      "title": "EvidenceReference",
+      "type": "object"
+    },
+    "EvidenceStatus": {
+      "description": "Availability and sufficiency of evidence for a rubric criterion.",
+      "enum": [
+        "sufficient",
+        "partial",
+        "insufficient",
+        "not_assessable"
+      ],
+      "title": "EvidenceStatus",
+      "type": "string"
+    }
+  },
+  "description": "Validated draft evaluation returned to the owning backend.\n\nIntentionally omits any model-generated total score (Task 5.13).",
+  "properties": {
+    "submission_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Submission Id"
+    },
+    "rubric_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rubric Version"
+    },
+    "is_draft": {
+      "default": true,
+      "title": "Is Draft",
+      "type": "boolean"
+    },
+    "criteria_results": {
+      "items": {
+        "$ref": "#/$defs/CriterionEvaluation"
+      },
+      "title": "Criteria Results",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "metadata": {
+      "$ref": "#/$defs/EvaluationMetadata"
+    }
+  },
+  "required": [
+    "criteria_results",
+    "metadata"
+  ],
+  "title": "DraftEvaluationResponse",
+  "type": "object"
+}
