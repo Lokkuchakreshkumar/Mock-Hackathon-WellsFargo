@@ -56,7 +56,7 @@ export default function Home() {
       <header className="w-full border-b border-line bg-white">
         <div className={cx(container, "flex h-14 items-center justify-between gap-4 sm:h-16")}>
           <a href="#main" className="relative inline-flex flex-col items-start text-[15px] font-bold text-ink max-sm:text-sm">
-            Mock Hackathon
+            UX Assignment Evaluation
             <span className="absolute -bottom-1.5 left-0 h-[3px] w-8 rounded-full bg-gold" aria-hidden="true" />
           </a>
           <nav aria-label="Primary" className="flex items-center gap-4 sm:gap-6">
@@ -75,7 +75,7 @@ export default function Home() {
           <div className={cx(container, "grid items-center gap-12 min-[800px]:grid-cols-[60fr_40fr] lg:grid-cols-[55fr_45fr] lg:gap-16")}>
             <div>
               <p className="inline-flex items-center rounded-full border border-line bg-linen px-3 py-1 text-[11px] font-semibold tracking-[0.08em] text-body">
-                MOCK HACKATHON · WELLS FARGO DESIGN EDITION
+                UX ASSIGNMENT EVALUATION · DESIGN SUBMISSION
               </p>
               <h1 id="heroHeading" className="mt-6 text-[30px] font-bold leading-[38px] sm:text-4xl sm:leading-[44px] lg:text-[48px] lg:leading-[56px]">
                 Design it. Submit it. See how it holds up.
@@ -200,7 +200,7 @@ export default function Home() {
 
       <footer className="py-8">
         <div className={cx(container, "flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between")}>
-          <p className="text-sm text-muted">Mock Hackathon · A practice exercise, not affiliated with Wells Fargo.</p>
+          <p className="text-sm text-muted">UX Assignment Evaluation · A practice exercise, not affiliated with Wells Fargo.</p>
           <nav aria-label="Footer" className="flex gap-5">
             <PlaceholderLink>Rules</PlaceholderLink>
             <PlaceholderLink>Privacy</PlaceholderLink>
