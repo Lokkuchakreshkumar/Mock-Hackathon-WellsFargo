@@ -1,0 +1,101 @@
+{
+  "submission_id": "sub-weak-03",
+  "rubric_version": "2026.1",
+  "is_draft": true,
+  "criteria_results": [
+    {
+      "criterion_id": "crit_hierarchy",
+      "score": 7.5,
+      "max_score": 10.0,
+      "evidence_references": [
+        {
+          "artifact_id": "art-weak-1",
+          "location": "Untitled Screen 1",
+          "observation": "[MOCK] Observed 'Untitled Screen 1' relevant to Visual Hierarchy & Grouping."
+        }
+      ],
+      "reasoning": "[MOCK] Placeholder rubric alignment for 'Visual Hierarchy & Grouping' using 1 artifact(s).",
+      "recommendations": [
+        "[MOCK] Review 'Visual Hierarchy & Grouping' evidence against rubric guidance and confirm manually."
+      ],
+      "evidence_status": "sufficient",
+      "confidence": "medium",
+      "needs_human_review": false
+    },
+    {
+      "criterion_id": "crit_navigation",
+      "score": 7.5,
+      "max_score": 10.0,
+      "evidence_references": [
+        {
+          "artifact_id": "art-weak-1",
+          "location": "Untitled Screen 1",
+          "observation": "[MOCK] Observed 'Untitled Screen 1' relevant to Navigation & Task Flow."
+        }
+      ],
+      "reasoning": "[MOCK] Placeholder rubric alignment for 'Navigation & Task Flow' using 1 artifact(s).",
+      "recommendations": [
+        "[MOCK] Review 'Navigation & Task Flow' evidence against rubric guidance and confirm manually."
+      ],
+      "evidence_status": "sufficient",
+      "confidence": "medium",
+      "needs_human_review": false
+    },
+    {
+      "criterion_id": "crit_accessibility",
+      "score": 3.75,
+      "max_score": 5.0,
+      "evidence_references": [
+        {
+          "artifact_id": "art-weak-1",
+          "location": "Untitled Screen 1",
+          "observation": "[MOCK] Observed 'Untitled Screen 1' relevant to Readable Labels & Accessibility Cues."
+        }
+      ],
+      "reasoning": "[MOCK] Placeholder rubric alignment for 'Readable Labels & Accessibility Cues' using 1 artifact(s).",
+      "recommendations": [
+        "[MOCK] Review 'Readable Labels & Accessibility Cues' evidence against rubric guidance and confirm manually."
+      ],
+      "evidence_status": "sufficient",
+      "confidence": "medium",
+      "needs_human_review": false
+    },
+    {
+      "criterion_id": "crit_interaction",
+      "score": null,
+      "max_score": 5.0,
+      "evidence_references": [
+        {
+          "artifact_id": "art-weak-1",
+          "location": "Untitled Screen 1",
+          "observation": "[MOCK] Only static screenshot 'Untitled Screen 1' provided; interaction behavior cannot be verified."
+        }
+      ],
+      "reasoning": "[MOCK] Static screenshots cannot demonstrate runtime interaction behavior.",
+      "recommendations": [
+        "[MOCK] Review 'Interactive Prototype Feedback' evidence against rubric guidance and confirm manually."
+      ],
+      "evidence_status": "not_assessable",
+      "confidence": "low",
+      "needs_human_review": true
+    }
+  ],
+  "warnings": [
+    "[MOCK OUTPUT] Produced by MOCK_OUTPUT_NOT_REAL_AI; not a live AI evaluation.",
+    "[MOCK OUTPUT] Generated locally by MOCK_OUTPUT_NOT_REAL_AI; not a real AI evaluation.",
+    "Static screenshot 'Untitled Screen 1' cannot verify interactive behavior."
+  ],
+  "metadata": {
+    "provider": "mock",
+    "model": "mock-groq-local",
+    "prompt_version": "v1.0.0",
+    "is_mock": true,
+    "mock_label": "MOCK_OUTPUT_NOT_REAL_AI",
+    "stages_completed": [
+      "stage_1_observation",
+      "stage_2_rubric_mapping",
+      "stage_3_scoring",
+      "stage_4_feedback"
+    ]
+  }
+}
